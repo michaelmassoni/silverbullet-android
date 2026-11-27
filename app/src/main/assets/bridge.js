@@ -78,11 +78,14 @@
       // Prefer SilverBullet's own dock toggle; it only exists once a view has been docked left.
       const btn = document.querySelector("#sb-top .sb-mobile-dock-button.sb-mobile-dock-left");
       if (btn) { btn.click(); return; }
-      // Otherwise open the view the space configures for the left dock (or the built-in tree).
+      // Otherwise open the view the space configures for the left dock, or the built-in tree.
       let defaults = {};
       try { defaults = c.config.get("view.defaults", {}) || {}; } catch (e) {}
       const name = Object.keys(defaults).find((k) => defaults[k] && defaults[k].dock === "lhs" && defaults[k].open !== false);
-      c.openNavigatorView(name || "std.spaceTree");
+      if (name) { c.openNavigatorView(name); return; }
+      // SilverBullet 3 opens its tree with a command (std.spaceTree is gone and comes up empty).
+      if (commandNames(c).includes("Navigate: Tree")) tryRun(c, "Navigate: Tree");
+      else c.openNavigatorView("std.spaceTree");
     },
     back() { history.back(); },
     home(c) { tryRun(c, "Navigate: Home"); },

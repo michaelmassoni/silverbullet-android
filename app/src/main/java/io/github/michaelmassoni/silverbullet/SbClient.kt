@@ -25,7 +25,12 @@ class SbClient(
         val c = open(path, "GET")
         try {
             return when (val code = c.responseCode) {
-                200 -> File(c.inputStream.bufferedReader().use { it.readText() }, c.getHeaderField("ETag"))
+                // SilverBullet 3 sends the version to match on in its own header; its ETag (sha256-typed:)
+                // never matches If-Match on a write. v2 has only the ETag.
+                200 -> File(
+                    c.inputStream.bufferedReader().use { it.readText() },
+                    c.getHeaderField("X-SilverBullet-Revision") ?: c.getHeaderField("ETag"),
+                )
                 404 -> File(null, null)
                 else -> throw httpError(code, c)
             }

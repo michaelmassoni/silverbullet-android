@@ -1,0 +1,2 @@
+• New SilverBullet section in settings: space settings, theme, Workbench, server dashboard and sign out
+• Optional "Space settings" button for the bottom bar

@@ -73,6 +73,10 @@
   function tryRun(c, name) {
     return Promise.resolve(c.runCommandByName(name)).catch((e) => console.warn("[sbAndroid]", name, e));
   }
+  function blurEditor() {
+    const a = document.activeElement;
+    if (a && a.closest && a.closest(".cm-editor")) a.blur();
+  }
   const actions = {
     sidebar(c) {
       // Prefer SilverBullet's own dock toggle; it only exists once a view has been docked left.
@@ -96,6 +100,12 @@
     },
     journal(c) { tryRun(c, "Journal: Today"); },
     commands(c) { c.startCommandPalette(); },
+    // SilverBullet 3's own screens (reachable from the app's settings and the optional bar button).
+    // The editor keeps focus when a panel opens, so the keyboard would cover half of it.
+    spacesettings(c) { tryRun(c, "Configuration: Open").then(blurEditor); },
+    theme(c) { tryRun(c, "Theme: Select"); },
+    workbench(c) { tryRun(c, "Workbench: Toggle").then(blurEditor); },
+    logout(c) { tryRun(c, "Client: Logout"); },
   };
 
   // --- Theme reporting ------------------------------------------------------------------------

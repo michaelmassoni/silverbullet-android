@@ -113,6 +113,9 @@ Releases are signed with this certificate (SHA-256), if you want to check:
   (**Users → your account → API tokens**) and enter it in **Settings → API token**.
 - **Leave "Shared computer" unchecked when you sign in.** That option turns off SilverBullet's
   offline copy, and the app's login wouldn't last.
+- **SilverBullet's own settings** (space options, key bindings, theme, the Workbench, the server
+  Dashboard and sign out) are in the app's **Settings → SilverBullet** section, or on an optional
+  bottom-bar button.
 - **Customise the formatting bar** with the `markupBar.mobile` setting in your space's `Library/Config` page.
   It's SilverBullet's own bar, so the same configuration works in the browser.
 

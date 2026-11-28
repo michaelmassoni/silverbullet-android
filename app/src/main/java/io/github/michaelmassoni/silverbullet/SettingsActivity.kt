@@ -79,6 +79,29 @@ class SettingsActivity : AppCompatActivity() {
                 })
             }
 
+            // --- SilverBullet (its own screens, opened in the app) --------------------------------
+            screen.category("SilverBullet") {
+                fun shortcut(t: String, s: String, iconRes: Int, action: String) = add(Preference(ctx).apply {
+                    title = t
+                    summary = s
+                    icon = tinted(iconRes)
+                    setOnPreferenceClickListener {
+                        startActivity(Intent(ctx, MainActivity::class.java)
+                            .putExtra(MainActivity.EXTRA_SB_ACTION, action)
+                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+                        requireActivity().finish()
+                        true
+                    }
+                })
+                shortcut("Space settings", "Options, key bindings, theme and layout for this space",
+                    R.drawable.ic_bar_space_settings, "spacesettings")
+                shortcut("Theme", "Choose this device's theme", R.drawable.ic_pref_palette, "theme")
+                shortcut("Workbench", "Data, scripts, libraries and maintenance", R.drawable.ic_pref_code, "workbench")
+                shortcut("Server dashboard", "Spaces, accounts and API tokens", R.drawable.ic_pref_dashboard,
+                    MainActivity.ACTION_DASHBOARD)
+                shortcut("Sign out", "Sign out of SilverBullet on this device", R.drawable.ic_pref_logout, "logout")
+            }
+
             // --- Quick capture ------------------------------------------------------------------
             screen.category("Quick capture") {
                 pagePref = add(EditTextPreference(ctx).apply {

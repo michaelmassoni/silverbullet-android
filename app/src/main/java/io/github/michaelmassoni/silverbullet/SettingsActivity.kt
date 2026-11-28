@@ -101,8 +101,9 @@ class SettingsActivity : AppCompatActivity() {
                     key = "token"
                     title = "API token"
                     dialogTitle = "API token"
-                    dialogMessage = "Optional. Set SB_AUTH_TOKEN on your server and enter the same value here, " +
-                        "so captures keep syncing after your login expires. Leave empty to use your login."
+                    dialogMessage = "Optional. Create a token in your server's Dashboard (Users → your account → " +
+                        "API tokens) and enter it here, so captures keep syncing after your login expires. " +
+                        "Leave empty to use your login."
                     icon = tinted(R.drawable.ic_pref_key)
                     setOnBindEditTextListener {
                         it.setSingleLine()
@@ -243,7 +244,7 @@ class SettingsActivity : AppCompatActivity() {
             pagePref.summary = if (prefs.capturePage.contains("{date}"))
                 "${prefs.capturePage}  ·  today: ${Prefs.resolvePage(prefs.capturePage, LocalDate.now())}"
             else prefs.capturePage
-            tokenPref.summary = if (prefs.token.isEmpty()) "Not set · captures use your login (lasts 7 days)"
+            tokenPref.summary = if (prefs.token.isEmpty()) "Not set · captures use your login (ends after 30 days unused)"
                 else "Set · used for background capture sync"
             val n = CaptureQueue(requireContext()).count()
             queuePref.summary = if (n == 0) "Nothing waiting" else "$n capture${if (n == 1) "" else "s"} waiting · tap to send now"

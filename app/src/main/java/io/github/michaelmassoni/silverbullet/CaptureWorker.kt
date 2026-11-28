@@ -75,7 +75,7 @@ class CaptureWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
                 val b = current.body
                 (if (b.isEmpty() || b.endsWith("\n")) b else "$b\n") + addition + "\n"
             }
-            if (client.write(path, newBody, current.etag, mustNotExist = current.body == null)) return
+            if (client.write(path, newBody, current.revision, mustNotExist = current.body == null)) return
             // 412: the page changed between our read and write (e.g. you were editing it). Re-read.
         }
         throw IOException("$path kept changing; will retry later")

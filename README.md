@@ -24,7 +24,7 @@ toolbar, quick capture from anywhere on your phone, and full offline support.
 
 > [!NOTE]
 > This is an unofficial community app. It isn't made by, or affiliated with, the SilverBullet project.
-> You need your own SilverBullet v2 server.
+> You need your own SilverBullet 3 server. For a SilverBullet 2 server, use app version 0.4.1.
 
 ## Why an app?
 
@@ -64,7 +64,7 @@ This app wraps that same SilverBullet client and adds what a browser can't:
 **Offline and sync**
 - Uses SilverBullet's own offline mode: read and edit with no connection, and changes sync when
   you're back.
-- Works with any SilverBullet v2 server, including ones behind a login, an auth proxy or a VPN
+- Works with any SilverBullet 3 server, including ones behind a login, an auth proxy or a VPN
   such as Tailscale.
 
 ## Screenshots
@@ -108,10 +108,12 @@ Releases are signed with this certificate (SHA-256), if you want to check:
   A plain `http://` address on your home network still works, just without offline mode.
   Certificates you've installed on your phone (self-signed or a private CA) are trusted.
 - **Quick capture and your login.** Quick capture sends notes using your app login, which
-  SilverBullet keeps for 7 days. When it runs out, captures wait and you get a "Sign in"
-  notification. To avoid that, set `SB_AUTH_TOKEN` on your server and enter the same token in
-  **Settings → API token**.
-- **Customise the formatting bar** with the `keyboardBar` setting in your space's `CONFIG` page.
+  SilverBullet keeps until you go 30 days without using it. If it runs out, captures wait and you
+  get a "Sign in" notification. To avoid that, create an API token in your server's Dashboard
+  (**Users → your account → API tokens**) and enter it in **Settings → API token**.
+- **Leave "Shared computer" unchecked when you sign in.** That option turns off SilverBullet's
+  offline copy, and the app's login wouldn't last.
+- **Customise the formatting bar** with the `markupBar.mobile` setting in your space's `Library/Config` page.
   It's SilverBullet's own bar, so the same configuration works in the browser.
 
 ## Contributing

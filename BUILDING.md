@@ -20,13 +20,15 @@ phone connected over USB to inspect the SilverBullet page inside the app.
 ## Testing against a local server
 
 ```sh
-SB_USER=test:test123 silverbullet --single -L 127.0.0.1 -p 3999 /tmp/sbspace &
+silverbullet setup --admin test:test123 --space Notes --at / /tmp/sbdata
+silverbullet -L 127.0.0.1 -p 3999 /tmp/sbdata &
 make-avd && run-emulator &      # from the Nix shell; any emulator or phone works
 adb reverse tcp:3999 tcp:3999   # the device's "localhost" is a secure origin, so offline mode works
 ```
 
-Then enter `http://localhost:3999` on the app's setup screen. Leave out `SB_USER` for a server
-without a login.
+Then enter `http://localhost:3999` on the app's setup screen and sign in as `test`. Space access
+for visitors without an account (none, read or write) is set in the server's Dashboard at
+`/.dashboard`.
 
 ## How it fits together
 

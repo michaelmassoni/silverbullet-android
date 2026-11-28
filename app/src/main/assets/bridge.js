@@ -83,9 +83,7 @@
       try { defaults = c.config.get("view.defaults", {}) || {}; } catch (e) {}
       const name = Object.keys(defaults).find((k) => defaults[k] && defaults[k].dock === "lhs" && defaults[k].open !== false);
       if (name) { c.openNavigatorView(name); return; }
-      // SilverBullet 3 opens its tree with a command (std.spaceTree is gone and comes up empty).
-      if (commandNames(c).includes("Navigate: Tree")) tryRun(c, "Navigate: Tree");
-      else c.openNavigatorView("std.spaceTree");
+      tryRun(c, "Navigate: Tree");
     },
     back() { history.back(); },
     home(c) { tryRun(c, "Navigate: Home"); },

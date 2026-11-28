@@ -18,18 +18,19 @@ class SbClient(
     private val token: String? = null,
 ) {
 
-    data class File(val body: String?, val etag: String?)
+    /** [revision] is what a write must send as If-Match to replace this exact version. */
+    data class File(val body: String?, val revision: String?)
 
     /** Returns null body when the file does not exist yet. */
     fun read(path: String): File {
         val c = open(path, "GET")
         try {
             return when (val code = c.responseCode) {
-                // SilverBullet 3 sends the version to match on in its own header; its ETag (sha256-typed:)
-                // never matches If-Match on a write. v2 has only the ETag.
+                // Match writes on X-SilverBullet-Revision: the ETag ("sha256-typed:…") is for HTTP
+                // caching and never satisfies If-Match on a write.
                 200 -> File(
                     c.inputStream.bufferedReader().use { it.readText() },
-                    c.getHeaderField("X-SilverBullet-Revision") ?: c.getHeaderField("ETag"),
+                    c.getHeaderField("X-SilverBullet-Revision"),
                 )
                 404 -> File(null, null)
                 else -> throw httpError(code, c)
@@ -38,7 +39,7 @@ class SbClient(
     }
 
     /**
-     * Writes [body]. [ifMatch] = ETag of the version we read (or null with [mustNotExist] for a new
+     * Writes [body]. [ifMatch] = revision of the version we read (or null with [mustNotExist] for a new
      * file). Returns false on 412, meaning someone else changed the file and we must re-read.
      */
     fun write(path: String, body: String, ifMatch: String?, mustNotExist: Boolean): Boolean {

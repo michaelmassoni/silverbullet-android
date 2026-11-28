@@ -73,8 +73,14 @@ class SetupActivity : ComponentActivity() {
                         anyway.visibility = View.VISIBLE
                     } else finishWith(url)
                 }
+                is Probe.TooOld -> {
+                    status.text = "$url runs SilverBullet ${result.version}. This app needs SilverBullet 3 " +
+                        "or newer: upgrade the server, or install app version 0.4.1 for SilverBullet 2."
+                    anyway.visibility = View.GONE
+                }
                 Probe.NOT_SB -> {
-                    status.text = "$url answered, but it doesn't look like a SilverBullet server."
+                    status.text = "$url answered, but it doesn't look like a SilverBullet server. If your " +
+                        "space has its own path on the server, include it, like https://notes.example.com/notes."
                     anyway.text = getString(R.string.use_anyway)
                     anyway.visibility = View.VISIBLE
                 }
@@ -91,17 +97,26 @@ class SetupActivity : ComponentActivity() {
     private sealed class Probe {
         object OK : Probe()
         object NOT_SB : Probe()
+        class TooOld(val version: String) : Probe()
         class Failed(val reason: String) : Probe()
     }
 
-    /** `/.ping` is unauthenticated on SilverBullet servers, so this works before login. */
+    /**
+     * `/.ping` is unauthenticated on SilverBullet servers, so this works before login. Servers send
+     * their version in X-Server-Version (e.g. "3.0.1-0-g…"); a missing header is not held against them.
+     */
     private fun probe(url: String): Probe = try {
         val c = URL("$url/.ping").openConnection() as HttpURLConnection
         c.connectTimeout = 8_000
         c.readTimeout = 8_000
         c.instanceFollowRedirects = true
         try {
-            if (c.responseCode == 200) Probe.OK else Probe.NOT_SB
+            if (c.responseCode != 200) Probe.NOT_SB
+            else {
+                val version = c.getHeaderField("X-Server-Version")
+                val major = version?.substringBefore('.')?.toIntOrNull()
+                if (major != null && major < 3) Probe.TooOld(version.substringBefore('-')) else Probe.OK
+            }
         } finally { c.disconnect() }
     } catch (e: Exception) {
         Probe.Failed(e.javaClass.simpleName.removeSuffix("Exception").ifEmpty { "error" }

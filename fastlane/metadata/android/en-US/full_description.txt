@@ -1,6 +1,6 @@
 <p>An Android app for your self-hosted <a href="https://silverbullet.md">SilverBullet</a> notes, with a thumb-friendly toolbar, quick capture from anywhere on your phone, and full offline support.</p>
 
-<p><i>This is an unofficial community app. It is not made by, or affiliated with, the SilverBullet project. You need your own SilverBullet v2 server.</i></p>
+<p><i>This is an unofficial community app. It is not made by, or affiliated with, the SilverBullet project. You need your own SilverBullet 3 server.</i></p>
 
 <p><b>Bottom toolbar</b></p>
 <ul>
@@ -25,7 +25,7 @@
 <ul>
 <li>Read and edit with no connection; changes sync when you are back</li>
 <li>Your notes are not cleared when the phone runs low on storage, unlike a browser's site data</li>
-<li>Works with any SilverBullet v2 server, including ones behind a login, an auth proxy or a VPN</li>
+<li>Works with any SilverBullet 3 server, including ones behind a login, an auth proxy or a VPN</li>
 </ul>
 
 <p>Offline mode needs your server to use HTTPS. Certificates you have installed on your phone (self-signed or a private CA) are trusted.</p>

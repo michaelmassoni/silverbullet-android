@@ -41,6 +41,19 @@ Ideas for making the app better than the SilverBullet PWA. Brainstormed 2026-11-
   `MaterialAlertDialogBuilder` (Preference's own dialogs are the old square style). Bar switches
   are generated from `BarItem` so labels/defaults never drift.
 
+## Done (v0.5.0, 2026-11-28)
+
+- **SilverBullet 3 only** (2.x users stay on v0.4.1). Setup reads `X-Server-Version` from `/.ping`
+  and refuses servers below 3. Quick capture matches writes on `X-SilverBullet-Revision`: 3.0's
+  ETag (`sha256-typed:`) never satisfies If-Match, so captures failed with 412. The sidebar
+  fallback runs "Navigate: Tree" (`std.spaceTree` comes up empty in 3.0). API tokens come from the
+  Dashboard (Users → account → API tokens), not `SB_AUTH_TOKEN`.
+- Lost session (expired, or every session after a v2→3 server migration): SilverBullet alerts
+  "You are not authenticated" once per failing request before it goes to `/.auth`. `onJsAlert`
+  now confirms those silently.
+- Checked on 3.0.1: spaces at a URL prefix (`https://host/notes`), offline reload, read-only,
+  command palette, markup bar (`markupBar.mobile`; `keyboardBar` is deprecated), top-actions hiding.
+
 ## Follow-ups noticed
 
 - Search opens without the keyboard; you have to tap the field first.

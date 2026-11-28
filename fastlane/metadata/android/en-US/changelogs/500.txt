@@ -1,0 +1,6 @@
+• Now for SilverBullet 3. For a SilverBullet 2 server, stay on version 0.4.1
+• Quick capture works with SilverBullet 3 (it failed with "412" before)
+• The sidebar button opens SilverBullet 3's file tree
+• Setup tells you when a server is too old
+• API tokens now come from your server's Dashboard
+• No more pile of "You are not authenticated" alerts when your login runs out: straight to sign-in

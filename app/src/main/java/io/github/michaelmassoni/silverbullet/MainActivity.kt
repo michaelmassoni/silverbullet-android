@@ -155,6 +155,19 @@ class MainActivity : ComponentActivity() {
                 return try { pickFiles.launch(params.createIntent()); true }
                 catch (e: ActivityNotFoundException) { fileCallback = null; false }
             }
+
+            // When the session is gone (expired, signed out elsewhere, or the server was migrated
+            // to SilverBullet 3), every failing request alerts "You are not authenticated" before
+            // SilverBullet goes to the sign-in page: several dialogs in a row. Skip them; the
+            // sign-in page follows anyway.
+            override fun onJsAlert(view: WebView, url: String, message: String, result: android.webkit.JsResult): Boolean {
+                if (message.startsWith("You are not authenticated") ||
+                    message.startsWith("Received an authentication redirect")) {
+                    result.confirm()
+                    return true
+                }
+                return false
+            }
         }
         web.setDownloadListener { url, _, _, _, _ -> openExternally(Uri.parse(url)) }
 

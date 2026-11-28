@@ -24,6 +24,7 @@ enum class BarItem(val key: String, val label: String, val icon: Int, val defaul
     CAPTURE("capture", "Quick capture", R.drawable.ic_capture, false),
     COMMANDS("commands", "Run command", R.drawable.ic_bar_commands, false),
     READONLY("readonly", "Read-only mode", R.drawable.ic_bar_readonly, false),
+    SPACE_SETTINGS("spacesettings", "Space settings", R.drawable.ic_bar_space_settings, false),
     SETTINGS("settings", "App settings", R.drawable.ic_settings, true);
 }
 

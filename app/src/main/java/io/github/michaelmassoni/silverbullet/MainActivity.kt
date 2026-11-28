@@ -324,7 +324,28 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleSbIntent(intent)
+    }
+
+    /** Settings rows that open SilverBullet's own screens come back here (MainActivity is singleTask). */
+    private fun handleSbIntent(intent: Intent?) {
+        val action = intent?.getStringExtra(EXTRA_SB_ACTION) ?: return
+        intent.removeExtra(EXTRA_SB_ACTION)
+        if (!::web.isInitialized) return
+        if (action == ACTION_DASHBOARD) {
+            // The Dashboard lives at the server root, even when the space has its own path.
+            Uri.parse(prefs.server ?: return).let { u ->
+                web.loadUrl(Uri.Builder().scheme(u.scheme).encodedAuthority(u.encodedAuthority)
+                    .path("/.dashboard/").build().toString())
+            }
+        } else web.evaluateJavascript("window.__sbAndroid && window.__sbAndroid.run(${JSONObject.quote(action)})", null)
+    }
+
     companion object {
+        const val EXTRA_SB_ACTION = "sb_action"
+        const val ACTION_DASHBOARD = "dashboard"
         private const val TAG = "MainActivity"
 
         fun originOf(server: String): String {

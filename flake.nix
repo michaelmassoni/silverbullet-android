@@ -11,8 +11,8 @@
         config = { android_sdk.accept_license = true; allowUnfree = true; };
       };
       android = pkgs.androidenv.composeAndroidPackages {
-        platformVersions = [ "35" ];
-        buildToolsVersions = [ "35.0.0" ];
+        platformVersions = [ "35" "37" ];
+        buildToolsVersions = [ "37.0.0" ];
         includeEmulator = true;
         includeSystemImages = true;
         systemImageTypes = [ "google_apis" ];
@@ -40,7 +40,7 @@
         ANDROID_HOME = sdk;
         ANDROID_SDK_ROOT = sdk;
         # AGP downloads a dynamically linked aapt2 that cannot run on NixOS; use the SDK's.
-        GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${sdk}/build-tools/35.0.0/aapt2";
+        GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${sdk}/build-tools/37.0.0/aapt2";
         shellHook = ''
           export ANDROID_USER_HOME="$PWD/.android"
           export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"

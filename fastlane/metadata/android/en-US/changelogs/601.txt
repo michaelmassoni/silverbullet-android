@@ -1,0 +1,2 @@
+• Built with the latest Android tools and libraries, targeting Android 17
+• No other changes
